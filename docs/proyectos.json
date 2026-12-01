@@ -1,0 +1,67 @@
+[
+    {
+        "titulo": "Tasques",
+        "descripcion": "Pagina web estatica hecha para el trabajo final de una materia de 1er año. El dominio es una pagina web de tareas pendientes",
+        "imagen": "assets/tasques.png",
+        "tecnologias": [
+            "HTML",
+            "CSS",
+            "JavaScript"
+        ],
+        "link": "https://github.com/oterminA/tasques"
+    },
+    {
+        "titulo": "Trabajo final IPOO",
+        "descripcion": "Trabajo final de una materia de 1er año. El dominio es una empresa que gestiona heladeras industriales.",
+        "imagen": "assets/final_ipoo.PNG",
+        "tecnologias": [
+            "PHP",
+            "ORM",
+            "MVC",
+            "MYSQL"
+        ],
+        "link": "https://github.com/oterminA/final_ipoo"
+    },
+    {
+        "titulo": "TurnApp",
+        "descripcion": "Trabajo final hecho en grupo para una materia de 2do año. El dominio es un turnero multiclínicas. Es solo el prototipo en Figma, no hay código.",
+        "imagen": "assets/turnapp.png",
+        "tecnologias": [
+            "FIGMA",
+            "DISEÑO GRÁFICO",
+            "PROTOTIPOS"
+        ],
+        "link": "https://www.figma.com/proto/0OJPee3kpoEnDUfImF1Vw0/Sin-t%C3%ADtulo?node-id=55017-3168&t=9MPcpv3odG5XXoLv-0&scaling=scale-down&content-scaling=fixed&page-id=54761%3A1660&starting-point-node-id=55017%3A3168&show-proto-sidebar=1"
+    },
+    {
+        "titulo": "TurnApp: app clinicas",
+        "descripcion": "Trabajo final hecho en grupo para una materia de 2do año. El dominio es la continuación de 'TurnApp' pero en código y simulando ser una web que gestiona los turnos de una sola clínica.",
+        "imagen": "assets/turnapp2.jpeg",
+        "tecnologias": [
+            "HTML",
+            "CSS",
+            "JavaScript"
+        ],
+        "link": "https://github.com/oterminA/pwd26_tp_final_app_turnos"
+    },
+    {
+        "titulo": "Calculadora",
+        "descripcion": "Proyecto personal de una calculadora basica.",
+        "imagen": "assets/calculator.PNG",
+        "tecnologias": [
+            "HTML",
+            "CSS",
+            "JavaScript"
+        ],
+        "link": "https://github.com/oterminA/calculator"
+    },
+    {
+        "titulo": "HongoJump",
+        "descripcion": "Juego básico creado en Godot.",
+        "imagen": "assets/hongojump.png",
+        "tecnologias": [
+            "GODOT"
+        ],
+        "link": "https://otermina101.itch.io/hongojump"
+    }
+]

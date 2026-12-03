@@ -63,5 +63,16 @@
             "GODOT"
         ],
         "link": "https://otermina101.itch.io/hongojump"
+    },
+    {
+        "titulo": "IMC Calculadora",
+        "descripcion": "Página web básica para calcular el índice de masa corporal tomando datos de peso(en kg) y altura(en mt).",
+        "imagen": "assets/imc.png",
+        "tecnologias": [
+            "HTML",
+            "CSS",
+            "JavaScript"
+        ],
+        "link": "https://github.com/oterminA/imc_calculadora"
     }
 ]

@@ -1,6 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-   const boton_modo = document.getElementById('btn-modo');
+    //para el modo oscuro/claro
+    const boton_modo = document.getElementById('btn-modo');
     const body = document.body;
     let oscuro = localStorage.getItem("modoOscuro") === "true";
 
@@ -16,8 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-
-    // para el form (solo se ejecuta si existe un formulario en la página)
+    //para el formulario de contacto
     let form = document.querySelector('#formulario');
     if (form) {
         let name = document.querySelector('#name');
@@ -49,10 +49,13 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // para los proyectos (solo se ejecuta si existe el contenedor)
+    //para lo de mostrar proyectos(con json), el buscador y filtrado (ambos con tomselect) todo con ajax
     const contenedor = document.querySelector('#div-projects .div-row');
+    const inputBuscar = document.querySelector('#buscar');
+    const inputFiltro = document.querySelector('#filtro');
+    let todosLosProyectos = [];
 
-    async function cargarProyectos() {
+    async function cargarProyectos() {//funcion que hace la carga asincrona de los proyectos en general, tipo el grid con la informacion
         try {
             const respuesta = await fetch('./proyectos.json');
 
@@ -60,15 +63,93 @@ document.addEventListener("DOMContentLoaded", () => {
                 throw new Error(`Error HTTP: ${respuesta.status}`);
             }
 
-            const proyectos = await respuesta.json();
-            renderizarProyectos(proyectos);
+            todosLosProyectos = await respuesta.json();
+            renderizarProyectos(todosLosProyectos);
+
+            if (inputBuscar || inputFiltro) {
+                inicializarBuscadores(todosLosProyectos);
+            }
         } catch (error) {
             console.error('Error al cargar proyectos.json:', error);
             contenedor.innerHTML = '<p>No se pudieron cargar los proyectos en este momento.</p>';
         }
     }
 
-    function renderizarProyectos(proyectos) {
+    function inicializarBuscadores(proyectos) { //funcion que inicializa el buscador y el filtro x tecnologia
+        const opcionesProyectos = proyectos.map((p) => ({ //se traen las opciones desde el json
+            valor: p.titulo,
+            texto: p.titulo
+        }));
+
+        const tecnologiasUnicas = new Set(); //new para las tecnologias
+        proyectos.forEach((p) => {  //por cada proyecto saco la tecnologia sin repetir y la pongo en ese arreglo
+            p.tecnologias.forEach((tech) => tecnologiasUnicas.add(tech));
+        });
+
+        const opcionesTecnologias = Array.from(tecnologiasUnicas).map((tech) => ({ //se traen las tecnologias de las que se armaron recien
+            valor: tech,
+            texto: tech
+        }));
+
+        let selectProyecto = null;
+        let selectTecnologia = null;
+
+        if (inputBuscar) { //inicializacion del tom select del buscador
+            selectProyecto = new TomSelect('#buscar', {
+                options: opcionesProyectos,
+                valueField: 'valor',
+                labelField: 'texto',
+                searchField: 'texto',
+                plugins: ['clear_button'],
+                create: false,
+                maxItems: 1,
+                placeholder: '⌕ Buscar proyecto',
+                onChange: function (valorSeleccionado) { //para cuando cambien las opciones
+                    if (!valorSeleccionado) { //si no hay nada seleccionado se corta
+                        renderizarProyectos(todosLosProyectos);
+                        return;
+                    }
+
+                    if (selectTecnologia) selectTecnologia.clear(true);
+
+                    const termino = valorSeleccionado.toLowerCase();
+                    const filtrados = todosLosProyectos.filter( //filtro del buscado que coincida con lo que se pide
+                        (p) => p.titulo.toLowerCase() === termino
+                    );
+                    renderizarProyectos(filtrados);
+                }
+            });
+        }
+
+        if (inputFiltro) { //inicializacion del tom select de filtro x tecnologia
+            selectTecnologia = new TomSelect('#filtro', {
+                options: opcionesTecnologias,
+                valueField: 'valor',
+                labelField: 'texto',
+                searchField: 'texto',
+                plugins: ['clear_button'],
+                create: false,
+                maxItems: 1,
+                placeholder: '⏷ Seleccionar tecnología',
+                onChange: function (valorSeleccionado) { //cuando se cambien las opciones
+                    if (!valorSeleccionado) {
+                        renderizarProyectos(todosLosProyectos);
+                        return;
+                    }
+
+                    if (selectProyecto) selectProyecto.clear(true);
+
+                    const termino = valorSeleccionado.toLowerCase();
+                    const filtradas = todosLosProyectos.filter((p) => //se fitlran las tecnologias que coincidan con lo buscado
+                        p.tecnologias.some((t) => t.toLowerCase() === termino)
+                    );
+                    renderizarProyectos(filtradas);
+                }
+            });
+        }
+    }
+
+    function renderizarProyectos(proyectos) { //funcion para cómo se van a mostrar cada tarjeta que representa un proyecto del json
         contenedor.innerHTML = '';
 
         proyectos.forEach((proyecto) => {
@@ -84,27 +165,27 @@ document.addEventListener("DOMContentLoaded", () => {
                 : '';
 
             tarjeta.innerHTML = `
-            <img src="${proyecto.imagen}" alt="Captura de ${proyecto.titulo}" loading="lazy" />
-            <div class="contenido">
-                <h2>${proyecto.titulo}</h2>
-                <p>${proyecto.descripcion}</p>
-                <div class="tags">${tagsHTML}</div>
-                <div class="enlaces">
-                    ${enlaceHTML}
+                <img src="${proyecto.imagen}" alt="Captura de ${proyecto.titulo}" loading="lazy" />
+                <div class="contenido">
+                    <h2>${proyecto.titulo}</h2>
+                    <p>${proyecto.descripcion}</p>
+                    <div class="tags">${tagsHTML}</div>
+                    <div class="enlaces">
+                        ${enlaceHTML}
+                    </div>
                 </div>
-            </div>
-        `;
+            `;
 
             contenedor.appendChild(tarjeta);
         });
     }
 
-    if (contenedor) {
+    if (contenedor) { //si existe ese elemento se llama a la funcion que hace el fetch y esa llama a las demás funciones de busqueda/filtro y renderizacion de las tarjetas
         cargarProyectos();
     }
 
 
-    ////para el cartel del title cuando se cambia la ventana
+    //para lo de mostrar el msj cuando se cambia de ventana
     const tituloOriginal = document.title;
 
     document.addEventListener("visibilitychange", () => {

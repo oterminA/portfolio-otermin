@@ -6,7 +6,8 @@
         "tecnologias": [
             "HTML",
             "CSS",
-            "JavaScript"
+            "JAVASCRIPT",
+            "LOCALSTORAGE"
         ],
         "link": "https://github.com/oterminA/tasques"
     },
@@ -18,7 +19,8 @@
             "PHP",
             "ORM",
             "MVC",
-            "MYSQL"
+            "MYSQL",
+            "POO"
         ],
         "link": "https://github.com/oterminA/final_ipoo"
     },
@@ -29,18 +31,26 @@
         "tecnologias": [
             "FIGMA",
             "DISEÑO GRÁFICO",
-            "PROTOTIPOS"
+            "PROTOTIPOS",
+            "WIREFRAMES"
         ],
         "link": "https://www.figma.com/proto/0OJPee3kpoEnDUfImF1Vw0/Sin-t%C3%ADtulo?node-id=55017-3168&t=9MPcpv3odG5XXoLv-0&scaling=scale-down&content-scaling=fixed&page-id=54761%3A1660&starting-point-node-id=55017%3A3168&show-proto-sidebar=1"
     },
     {
-        "titulo": "TurnApp: app clinicas",
+        "titulo": "TurnApp: app clinica",
         "descripcion": "Trabajo final hecho en grupo para una materia de 2do año. El dominio es la continuación de 'TurnApp' pero en código y simulando ser una web que gestiona los turnos de una sola clínica.",
         "imagen": "assets/turnapp2.jpeg",
         "tecnologias": [
             "HTML",
             "CSS",
-            "JavaScript"
+            "BOOTSTRAP",
+            "JAVASCRIPT",
+            "LARAVEL",
+            "PHP",
+            "ELOQUENT",
+            "MVC",
+            "AJAX",
+            "LIBRERIAS"
         ],
         "link": "https://github.com/oterminA/pwd26_tp_final_app_turnos"
     },
@@ -51,7 +61,7 @@
         "tecnologias": [
             "HTML",
             "CSS",
-            "JavaScript"
+            "JAVASCRIPT"
         ],
         "link": "https://github.com/oterminA/calculator"
     },
@@ -60,7 +70,9 @@
         "descripcion": "Juego básico creado en Godot.",
         "imagen": "assets/hongojump.png",
         "tecnologias": [
-            "GODOT"
+            "GODOT",
+            "NODOS",
+            "POO"
         ],
         "link": "https://otermina101.itch.io/hongojump"
     },
@@ -71,7 +83,7 @@
         "tecnologias": [
             "HTML",
             "CSS",
-            "JavaScript"
+            "JAVASCRIPT"
         ],
         "link": "https://github.com/oterminA/imc_calculadora"
     }

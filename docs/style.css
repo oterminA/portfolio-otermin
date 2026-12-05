@@ -209,7 +209,7 @@ button:hover { width: 60px; }
 
 .div-p {
     width: 300px;
-    min-height: 410px;
+    height: fit-content;
     border-radius: 5px;
     box-shadow: var(--sombra-base);
     border: var(--borde-base);
@@ -418,7 +418,7 @@ body.dark-mode #about-me {
 
     .div-p {
         width: 220px;
-        height: 220px;
+        height: fit-content;
     }
 
     button {

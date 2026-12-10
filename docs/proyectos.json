@@ -50,7 +50,10 @@
             "ELOQUENT",
             "MVC",
             "AJAX",
-            "LIBRERIAS",
+            "TOM SELECT",
+            "FULL CALENDAR",
+            "DOMPDF",
+            "GESTIÓN DE USUARIOS",
             "SEGURIDAD"
         ],
         "link": "https://github.com/oterminA/pwd26_tp_final_app_turnos"
@@ -79,12 +82,15 @@
     },
     {
         "titulo": "IMC Calculadora",
-        "descripcion": "Página web básica para calcular el índice de masa corporal tomando datos de peso(en kg) y altura(en mt).",
+        "descripcion": "Página web y Android APK descargable para calcular el índice de masa corporal tomando datos de peso(en kg) y altura(en mt).",
         "imagen": "assets/imc.png",
         "tecnologias": [
             "HTML",
             "CSS",
-            "JAVASCRIPT"
+            "JAVASCRIPT",
+            "NODE JS",
+            "ANDROID STUDIO",
+            "CAPACITOR"
         ],
         "link": "https://github.com/oterminA/imc_calculadora"
     }

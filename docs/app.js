@@ -149,16 +149,24 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    function renderizarProyectos(proyectos) { //funcion para cómo se van a mostrar cada tarjeta que representa un proyecto del json
+    function renderizarProyectos(proyectos) {
         contenedor.innerHTML = '';
+        const limiteTags = 6;
 
         proyectos.forEach((proyecto) => {
             const tarjeta = document.createElement('div');
             tarjeta.className = 'div-p';
 
             const tagsHTML = proyecto.tecnologias
-                .map((tech) => `<span class="tag">${tech}</span>`)
+                .map((tech, index) => {
+                    const claseOculto = index >= limiteTags ? ' oculto' : '';
+                    return `<span class="tag${claseOculto}">${tech}</span>`;
+                })
                 .join('');
+            //esto es para lo de ocultar tecnologias si son mas de X cantidad
+            const botonVerMasHTML = proyecto.tecnologias.length > limiteTags
+                ? `<button type="button" class="btn-ver-mas-tags">Ver más</button>`
+                : '';
 
             const enlaceHTML = proyecto.link
                 ? `<a href="${proyecto.link}" target="_blank" rel="noopener noreferrer"><button class="btn-li">Ver proyecto</button></a>`
@@ -169,12 +177,33 @@ document.addEventListener("DOMContentLoaded", () => {
                 <div class="contenido">
                     <h2>${proyecto.titulo}</h2>
                     <p>${proyecto.descripcion}</p>
-                    <div class="tags">${tagsHTML}</div>
+                    <div class="tags">
+                        ${tagsHTML}
+                        ${botonVerMasHTML}
+                    </div>
                     <div class="enlaces">
                         ${enlaceHTML}
                     </div>
                 </div>
             `;
+
+            const btnVerMas = tarjeta.querySelector('.btn-ver-mas-tags');
+            if (btnVerMas) {
+                let expandido = false;
+                const tagsDeEstaTarjeta = tarjeta.querySelectorAll('.tag');
+
+                btnVerMas.addEventListener('click', () => {
+                    expandido = !expandido;
+
+                    tagsDeEstaTarjeta.forEach((tag, index) => {
+                        if (index >= limiteTags) {
+                            tag.classList.toggle('oculto', !expandido);
+                        }
+                    });
+
+                    btnVerMas.textContent = expandido ? 'Ver menos' : 'Ver más';
+                });
+            }
 
             contenedor.appendChild(tarjeta);
         });

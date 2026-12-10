@@ -337,6 +337,10 @@ button:hover {
     border-radius: 5px;
 }
 
+.div-p .tags .tag.oculto {
+    display: none;
+}
+
 .div-p .enlaces {
     margin-bottom: 4px;
 }

@@ -59,17 +59,6 @@
         "link": "https://github.com/oterminA/pwd26_tp_final_app_turnos"
     },
     {
-        "titulo": "Calculadora",
-        "descripcion": "Proyecto personal de una calculadora basica.",
-        "imagen": "assets/calculator.PNG",
-        "tecnologias": [
-            "HTML",
-            "CSS",
-            "JAVASCRIPT"
-        ],
-        "link": "https://github.com/oterminA/calculator"
-    },
-    {
         "titulo": "HongoJump",
         "descripcion": "Juego básico creado en Godot.",
         "imagen": "assets/hongojump.png",
@@ -93,5 +82,19 @@
             "CAPACITOR"
         ],
         "link": "https://github.com/oterminA/imc_calculadora"
+    },
+    {
+        "titulo": "Conversor de moneda",
+        "descripcion": "Aplicación web desarrollada con HTML, CSS y JavaScript(fetch, Frankfurter y DolarApi) para hacer conversiones de una moneda a otra.",
+        "imagen": "assets/moneda_conversor.png",
+        "tecnologias": [
+            "HTML",
+            "CSS",
+            "JAVASCRIPT",
+            "AJAX",
+            "FRANKFURTER",
+            "DOLARAPI"
+        ],
+        "link": "https://otermina.github.io/moneda_conversor/"
     }
 ]
